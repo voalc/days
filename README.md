@@ -60,4 +60,4 @@ Explore more at **[voalc.com](https://voalc.com)**.
 
 ## License
 
-See the repository's `LICENSE` file for licensing terms.
+See the repository's [`LICENSE`](LICENSE) file for licensing terms.
