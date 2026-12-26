@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#171a25" />
+    <title>Voalc Days - Calendar</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="script.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <img
+            class="brand-logo"
+            src="assets/image/logo.svg"
+            alt="Voalc Days Logo"
+            style="filter: invert(1)"
+          />
+        </div>
+        <button class="btn ghost" id="todayTop">Today</button>
+        <button class="btn primary" id="addTop">＋ New event</button>
+      </header>
+      <div class="layout">
+        <aside class="sidebar">
+          <button class="btn primary newbtn" id="addSide">
+            ＋ Create event
+          </button>
+          <div class="mini-head">
+            <button class="iconbtn" id="miniPrev">‹</button
+            ><span id="miniLabel"></span
+            ><button class="iconbtn" id="miniNext">›</button>
+          </div>
+          <div class="mini-month" id="miniCalendar"></div>
+          <div class="side-section">
+            <div class="side-title">Workspace</div>
+            <button class="side-link active" data-page="calendar">
+              ▦ Calendar <span class="count" id="eventCount">0</span>
+            </button>
+            <button class="side-link" data-page="bookmarks">
+              ☆ Bookmarks <span class="count" id="bookmarkCount">0</span>
+            </button>
+            <button class="side-link" data-page="calculator">
+              ＋ / − Date calculator
+            </button>
+            <button class="side-link" data-page="settings">
+              ⚙ Settings & data
+            </button>
+          </div>
+          <div class="side-section">
+            <div class="side-title">Calendars</div>
+            <div id="calendarFilters"></div>
+          </div>
+          <div class="side-section">
+            <div class="side-title">Storage</div>
+            <div class="muted" style="font-size: 11px">
+              Saved in this browser only. No account or server.
+            </div>
+          </div>
+        </aside>
+        <main class="main">
+          <div id="calendarPage">
+            <div class="toolbar">
+              <button class="iconbtn" id="prevBtn">‹</button
+              ><button class="iconbtn" id="nextBtn">›</button>
+              <h2 class="date-title" id="rangeTitle"></h2>
+              <span class="spacer"></span>
+              <select
+                class="search timezone"
+                id="timezoneSelect"
+                aria-label="Timezone"
+              ></select>
+              <div class="view-switch" id="viewSwitch">
+                <button data-view="month" class="active">Month</button
+                ><button data-view="week">Week</button
+                ><button data-view="day">Day</button
+                ><button data-view="agenda">Agenda</button>
+              </div>
+            </div>
+            <div id="calendarContent"></div>
+            <div class="bottom-tools">
+              <input
+                class="search"
+                id="searchInput"
+                placeholder="Search events…"
+                style="max-width: 220px"
+              /><button class="btn" id="exportIcs">Export .ics</button
+              ><button class="btn" id="quickCalc">Date calculator</button>
+            </div>
+          </div>
+          <div id="bookmarksPage" class="hide">
+            <div class="section-head">
+              <h2>☆ Bookmarks</h2>
+              <button class="btn" id="backCalendar">Calendar</button>
+            </div>
+            <p class="muted">Saved events you want to find quickly.</p>
+            <div id="bookmarkList"></div>
+          </div>
+          <div id="calculatorPage" class="hide">
+            <h2>＋ / − Date calculator</h2>
+            <p class="muted">
+              Find a date by adding or subtracting days, weeks, months or years.
+            </p>
+            <div class="panel-card">
+              <div class="form-grid">
+                <div class="field">
+                  <label>Start date</label><input type="date" id="calcStart" />
+                </div>
+                <div class="field">
+                  <label>Operation</label
+                  ><select id="calcOperation">
+                    <option value="1">Add (+)</option>
+                    <option value="-1">Subtract (−)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Amount</label
+                  ><input type="number" id="calcAmount" value="30" />
+                </div>
+                <div class="field">
+                  <label>Unit</label
+                  ><select id="calcUnit">
+                    <option value="days">Days</option>
+                    <option value="weeks">Weeks</option>
+                    <option value="months">Months</option>
+                    <option value="years">Years</option>
+                  </select>
+                </div>
+              </div>
+              <div class="calc-result" id="calcResult"></div>
+              <div class="bottom-tools">
+                <button class="btn primary" id="useCalcDate">
+                  Use result in calendar</button
+                ><button class="btn" id="copyCalc">Copy date</button>
+              </div>
+            </div>
+            <div class="panel-card">
+              <h3 style="margin-top: 0">Date difference</h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label>From</label><input type="date" id="diffFrom" />
+                </div>
+                <div class="field">
+                  <label>To</label><input type="date" id="diffTo" />
+                </div>
+              </div>
+              <div class="calc-result" id="diffResult">Choose two dates</div>
+            </div>
+          </div>
+          <div id="settingsPage" class="hide">
+            <h2>Settings & data</h2>
+            <p class="muted">
+              Everything stays in this browser's local storage unless you export
+              it.
+            </p>
+            <div class="panel-card">
+              <h3>Backup & restore</h3>
+              <p class="muted">
+                Export all events, calendars and preferences as JSON. Import a
+                backup to restore or merge it.
+              </p>
+              <div class="bottom-tools">
+                <button class="btn primary" id="exportJson">
+                  Export backup (.json)</button
+                ><label class="btn"
+                  >Import backup<input
+                    type="file"
+                    id="importJson"
+                    accept="application/json,.json"
+                    hidden /></label
+                ><button class="btn" id="exportIcs2">
+                  Export calendar (.ics)
+                </button>
+              </div>
+            </div>
+            <div class="panel-card">
+              <h3>Timezone</h3>
+              <p class="muted">
+                Choose the timezone used to display event times. Events retain
+                their saved timezone.
+              </p>
+              <select class="search" id="settingsTimezone"></select>
+            </div>
+            <div class="panel-card">
+              <h3>Calendars</h3>
+              <div id="calendarManage"></div>
+              <div class="bottom-tools">
+                <input
+                  class="search"
+                  id="newCalendarName"
+                  placeholder="New calendar name"
+                  style="max-width: 230px"
+                /><button class="btn" id="addCalendar">Add calendar</button>
+              </div>
+            </div>
+            <div class="panel-card">
+              <h3>Privacy</h3>
+              <p class="muted">
+                Voalc-Days makes no network requests. Your events are stored in
+                localStorage on this device and browser. Clearing browser data
+                may erase them. Export backups regularly.
+              </p>
+              <button class="btn danger" id="clearAll">
+                Delete all local data
+              </button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="modal-backdrop" id="eventModal">
+      <div class="modal">
+        <h2 id="modalTitle">New event</h2>
+        <form id="eventForm">
+          <input type="hidden" id="eventId" />
+          <div class="form-grid">
+            <div class="field full">
+              <label>Event title *</label
+              ><input
+                id="eventName"
+                required
+                maxlength="120"
+                placeholder="What are you planning?"
+              />
+            </div>
+            <div class="field">
+              <label>Start date *</label
+              ><input type="date" id="eventDate" required />
+            </div>
+            <div class="field">
+              <label>Start time</label><input type="time" id="eventTime" />
+            </div>
+            <div class="field">
+              <label>End date</label><input type="date" id="eventEndDate" />
+            </div>
+            <div class="field">
+              <label>End time</label><input type="time" id="eventEndTime" />
+            </div>
+            <div class="field">
+              <label>Calendar</label
+              ><select id="eventCalendar"></select>
+            </div>
+            <div class="field">
+              <label>Timezone</label
+              ><select id="eventTimezone"></select>
+            </div>
+            <div class="field">
+              <label>Location</label
+              ><input id="eventLocation" placeholder="Optional location" />
+            </div>
+            <div class="field">
+              <label>Reminder</label
+              ><select id="eventReminder">
+                <option value="none">No reminder</option>
+                <option value="0">At event time</option>
+                <option value="5">5 minutes before</option>
+                <option value="15">15 minutes before</option>
+                <option value="30">30 minutes before</option>
+                <option value="60">1 hour before</option>
+                <option value="1440">1 day before</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label>Notes</label
+              ><textarea id="eventNotes" placeholder="Add details…"></textarea>
+            </div>
+            <div class="field full">
+              <label class="color-row"
+                ><input type="color" id="eventColor" value="#8194ff" /> Event
+                colour</label
+              >
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn danger left hide" id="deleteEvent">
+              Delete</button
+            ><button type="button" class="btn" id="cancelModal">Cancel</button
+            ><button class="btn primary" type="submit">Save event</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+  </body>
+</html>

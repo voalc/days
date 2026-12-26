@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 500 180"
+   role="img"
+   aria-labelledby="title desc"
+   version="1.1"
+   id="svg5"
+   sodipodi:docname="voalc-days-logo.svg"
+   width="500"
+   height="180"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <defs
+     id="defs5" />
+  <sodipodi:namedview
+     id="namedview5"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.80138769"
+     inkscape:cx="300.72835"
+     inkscape:cy="95.459415"
+     inkscape:window-width="1853"
+     inkscape:window-height="1011"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g5" />
+  <title
+     id="title">Voalc Days</title>
+  <desc
+     id="desc">Original monochrome geometric mark and Voalc Days wordmark.</desc>
+  <g
+     fill="none"
+     stroke="#111111"
+     stroke-width="11"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="g3"
+     transform="translate(62)">
+    <!-- A continuous, open-ended time-loop built from an asymmetric rounded square. -->
+    <path
+       d="M 91,27 H 48 C 36.4,27 27,36.4 27,48 v 84 c 0,11.6 9.4,21 21,21 h 64 c 11.6,0 21,-9.4 21,-21 V 91"
+       id="path1" />
+    <path
+       d="m 91,27 c 23.2,0 42,18.8 42,42 v 22"
+       id="path2" />
+    <!-- The inner sweep makes a distinctive forward-moving day cycle. -->
+    <path
+       d="m 63,64 h 25 c 14.4,0 26,11.6 26,26 v 10 c 0,14.4 -11.6,26 -26,26 H 63"
+       id="path3" />
+  </g>
+  <!-- A small, detached interval marker gives the mark its own recognisable rhythm. -->
+  <path
+     d="M 195.11029,30.967209 V 68.28279"
+     fill="none"
+     stroke="#111111"
+     stroke-width="13.178"
+     stroke-linecap="round"
+     id="path4"
+     style="stroke-width:11;stroke-dasharray:none" />
+  <circle
+     cx="125"
+     cy="95"
+     r="5.5"
+     fill="#111111"
+     id="circle4" />
+  <g
+     fill="#111111"
+     id="g5"
+     transform="translate(62)">
+    <text
+       x="176"
+       y="99"
+       font-family="Inter, 'Avenir Next', Helvetica, Arial, sans-serif"
+       font-size="57px"
+       font-weight="750"
+       letter-spacing="-2.5"
+       id="text4">Voalc</text>
+    <text
+       x="130.41313"
+       y="172.16394"
+       font-family="Inter, 'Avenir Next', Helvetica, Arial, sans-serif"
+       font-size="32.1674px"
+       font-weight="500"
+       letter-spacing="8"
+       id="text5"
+       transform="scale(1.3630304,0.73365936)"
+       style="stroke-width:1.19138"><tspan
+         style="font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-family:Lato;-inkscape-font-specification:'Lato Medium';stroke-width:1.19138"
+         id="tspan5">DAYS</tspan></text>
+  </g>
+  <metadata
+     id="metadata5">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:title>Voalc Days</dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+</svg>
